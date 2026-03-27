@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tactical Athlete">
+<meta name="theme-color" content="#080810">
+<title>Tactical Athlete</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:'IBM Plex Sans',sans-serif;background:#080810;color:#eee;min-height:100vh;overflow-x:hidden;}
+  h1,h2,h3,.condensed{font-family:'Barlow Condensed',Impact,sans-serif;letter-spacing:1px;}
+  ::-webkit-scrollbar{display:none;}
+
+/* HEADER */
+#header{background:linear-gradient(160deg,#0c0c18,#141428);border-bottom:1px solid #1e1e33;padding:16px 16px 0;position:sticky;top:0;z-index:100;}
+#header-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+#logo{background:#FFD700;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+#app-title{font-family:‘Barlow Condensed’,Impact,sans-serif;font-size:20px;letter-spacing:3px;color:#FFD700;}
+#app-sub{font-size:10px;color:#555;font-weight:500;}
+#stats-bar{display:flex;gap:14px;overflow-x:auto;padding:6px 0;font-size:11px;color:#666;}
+#stats-bar span{flex-shrink:0;}.gold{color:#FFD700;font-weight:700;}
+
+/* TABS */
+#tab-bar{display:flex;overflow-x:auto;border-top:1px solid #111120;margin-top:6px;}
+.tab-btn{background:none;border:none;color:#555;cursor:pointer;padding:10px 12px;font-family:‘IBM Plex Sans’,sans-serif;font-size:11px;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;}
+.tab-btn:hover,.tab-btn.active{color:#FFD700;}
+.tab-btn.active{border-bottom-color:#FFD700;}
+
+/* CONTENT */
+#content{padding:16px;max-width:820px;margin:0 auto;padding-bottom:40px;}
+.section-title{font-family:‘Barlow Condensed’,Impact,sans-serif;font-size:20px;color:#FFD700;letter-spacing:2px;margin-bottom:4px;}
+.section-sub{font-size:11px;color:#555;margin-bottom:14px;}
+
+/* CARDS */
+.card{background:#0f0f1c;border:1px solid #1e1e33;border-radius:10px;padding:14px;margin-bottom:12px;}
+.card-title{font-weight:700;font-size:15px;color:#eee;}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.5px;}
+
+/* BUTTONS */
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.btn{background:#111120;border:1px solid #222233;color:#666;cursor:pointer;padding:7px 13px;font-family:‘IBM Plex Sans’,sans-serif;font-size:11px;font-weight:700;border-radius:5px;transition:all .2s;}
+.btn:hover{border-color:#FFD700;color:#FFD700;}
+.btn.active{background:#FFD700;color:#080810;border-color:#FFD700;}
+.toggle-btn{background:none;border:1px solid #1e1e33;border-radius:5px;color:#666;cursor:pointer;padding:7px 15px;font-family:‘IBM Plex Sans’,sans-serif;font-size:12px;font-weight:600;transition:all .2s;}
+.toggle-btn.active{background:#FFD700;color:#080810;border-color:#FFD700;}
+
+/* EXERCISE ROW */
+.ex-row{background:#0f0f1c;border:1px solid #1e1e33;border-radius:8px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:border-color .2s;}
+.ex-row:hover,.ex-row.open{border-color:#FFD700;}
+.ex-header{display:flex;justify-content:space-between;align-items:center;}
+.ex-name{font-weight:600;font-size:14px;color:#eee;}
+.ex-sets{font-size:12px;color:#FFD700;flex-shrink:0;margin-left:8px;}
+.ex-note{font-size:12px;color:#aaa;margin-top:8px;line-height:1.7;display:none;}
+.ex-row.open .ex-note{display:block;}
+
+/* MACRO BARS */
+.mbar{height:5px;border-radius:3px;background:#1e1e33;margin-top:4px;overflow:hidden;}
+.mfill{height:100%;border-radius:3px;transition:width .5s;}
+
+/* LIST ITEMS */
+.list-item{font-size:12px;color:#bbb;padding:6px 0;border-bottom:1px solid #111120;line-height:1.6;}
+.cool-item{padding:10px 14px;background:rgba(255,215,0,.03);border:1px solid #1a1a2c;border-radius:7px;margin-bottom:8px;font-size:12px;color:#bbb;line-height:1.7;}
+.cool-num{color:#FFD700;font-weight:700;}
+
+/* ALERTS */
+.warn{background:rgba(255,120,0,.08);border:1px solid rgba(255,120,0,.3);border-radius:7px;padding:10px 14px;font-size:12px;color:#ff9955;margin-top:10px;line-height:1.6;}
+.info-box{background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.25);border-radius:8px;padding:14px;}
+.success-box{background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.2);border-radius:9px;padding:14px;}
+.aft-badge{background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.25);border-radius:7px;padding:10px 14px;margin-top:10px;}
+.c25k-badge{background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.3);border-radius:7px;padding:10px 14px;margin-top:10px;}
+
+/* MEAL PREP BOX */
+.prep-box{margin-top:10px;background:rgba(255,215,0,.04);border:1px solid rgba(255,215,0,.12);border-radius:6px;padding:10px 12px;}
+.prep-label{font-size:10px;color:#FFD700;font-weight:700;letter-spacing:.5px;margin-bottom:4px;}
+.prep-text{font-size:12px;color:#aaa;line-height:1.7;}
+
+/* GROCERY */
+.grocery-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:8px 0;border-bottom:1px solid #111120;align-items:start;}
+.grocery-name{font-size:13px;color:#eee;font-weight:500;}
+.grocery-use{font-size:11px;color:#555;}
+.grocery-qty{font-size:11px;color:#666;text-align:right;}
+.grocery-est{font-size:11px;color:#FFD700;text-align:right;}
+
+/* STANDARDS */
+.std-card{background:#0f0f1c;border:1px solid #1e1e33;border-radius:9px;padding:14px;margin-bottom:10px;cursor:pointer;transition:border-color .2s;}
+.std-card:hover,.std-card.open{border-color:#FFD700;}
+.std-detail{display:none;margin-top:10px;border-top:1px solid #1e1e33;padding-top:10px;}
+.std-card.open .std-detail{display:block;}
+
+/* C25K TABLE */
+.c25k-row{display:flex;gap:12px;align-items:center;background:#0f0f1c;border:1px solid #1e1e33;border-radius:7px;padding:9px 13px;margin-bottom:6px;}
+.c25k-wk{font-family:‘Barlow Condensed’,Impact,sans-serif;font-size:18px;color:#FFD700;width:50px;flex-shrink:0;}
+
+/* SNACK CARDS */
+.snack-cat{font-family:‘Barlow Condensed’,Impact,sans-serif;font-size:16px;color:#FFD700;margin:16px 0 8px;}
+.order-box{background:rgba(255,215,0,.04);border:1px solid rgba(255,215,0,.12);border-radius:6px;padding:8px 12px;margin:6px 0;}
+.order-label{font-size:10px;color:#FFD700;font-weight:700;margin-bottom:2px;}
+
+/* HIDDEN */
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+#std-army,.std-hcso{display:none;}
+#std-army.active,.std-hcso.active{display:block;}
+
+/* INSTALL BANNER */
+#install-banner{background:linear-gradient(90deg,#1a1a00,#2a2000);border:1px solid rgba(255,215,0,.3);border-radius:10px;padding:14px;margin-bottom:16px;display:none;}
+#install-banner.show{display:block;}
+</style>
+
+</head>
+<body>
+
+<div id="header">
+  <div id="header-top">
+    <div id="logo">⚡</div>
+    <div>
+      <div id="app-title">TACTICAL ATHLETE</div>
+      <div id="app-sub">Army AFT · HCSO PAA · 5K · March–December 2026</div>
+    </div>
+  </div>
+  <div id="stats-bar">
+    <span><span class="gold">240 lbs</span> Current</span>
+    <span><span class="gold">5'8"</span> Height</span>
+    <span><span class="gold">27</span> Age</span>
+    <span><span class="gold">2,600 cal</span> Daily</span>
+    <span><span class="gold">200g</span> Protein</span>
+    <span><span class="gold">Army + HCSO</span> Goal</span>
+  </div>
+  <div id="tab-bar">
+    <button class="tab-btn active" onclick="showTab('training',this)">🏋️ Training</button>
+    <button class="tab-btn" onclick="showTab('standards',this)">🎯 Standards</button>
+    <button class="tab-btn" onclick="showTab('nutrition',this)">🥗 Nutrition</button>
+    <button class="tab-btn" onclick="showTab('grocery',this)">🛒 Grocery</button>
+    <button class="tab-btn" onclick="showTab('snacks',this)">🍫 Snacks</button>
+    <button class="tab-btn" onclick="showTab('eatout',this)">🍽️ Eat Out</button>
+    <button class="tab-btn" onclick="showTab('supps',this)">💊 Supps</button>
+    <button class="tab-btn" onclick="showTab('parks',this)">✈️ Parks</button>
+  </div>
+</div>
+
+<div id="content">
+
+<!-- INSTALL BANNER -->
+
+<div id="install-banner">
+  <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:16px;color:#FFD700;margin-bottom:4px;">📱 ADD TO YOUR IPHONE HOME SCREEN</div>
+  <div style="font-size:12px;color:#aaa;line-height:1.7;">
+    1. Tap the <strong style="color:#eee;">Share button</strong> (box with arrow) in Safari<br>
+    2. Scroll down and tap <strong style="color:#eee;">"Add to Home Screen"</strong><br>
+    3. Tap <strong style="color:#eee;">"Add"</strong> — done! Opens like an app, works offline.
+  </div>
+  <button onclick="document.getElementById('install-banner').style.display='none'" style="margin-top:10px;background:#FFD700;border:none;border-radius:5px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;">Got it ✓</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ TRAINING -->
+
+<div id="tab-training" class="tab-content active">
+  <div class="section-title">6-DAY PROGRAM</div>
+  <div class="section-sub">Every exercise ties to an AFT event or HCSO PAA task. Tap any exercise for coaching cues.</div>
+
+  <div class="btn-row" id="day-btns">
+    <button class="btn active" onclick="showDay(0,this)">SUN</button>
+    <button class="btn" onclick="showDay(1,this)">MON</button>
+    <button class="btn" onclick="showDay(2,this)">TUE</button>
+    <button class="btn" onclick="showDay(3,this)">WED</button>
+    <button class="btn" onclick="showDay(4,this)">THU</button>
+    <button class="btn" onclick="showDay(5,this)">FRI</button>
+    <button class="btn" onclick="showDay(6,this)">SAT</button>
+  </div>
+
+  <div id="day-display"></div>
+
+  <!-- C25K PROGRESSION -->
+
+  <div style="margin-top:22px;">
+    <div class="section-title">C25K → 2-MILE RUN BRIDGE</div>
+    <div id="c25k-table"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ STANDARDS -->
+
+<div id="tab-standards" class="tab-content">
+  <div class="section-title">FITNESS STANDARDS</div>
+  <div class="section-sub">Your exact targets. Every workout in your program directly trains these.</div>
+  <div class="btn-row">
+    <button class="toggle-btn active" onclick="showStd('army',this)">🎖️ Army AFT</button>
+    <button class="toggle-btn" onclick="showStd('hcso',this)">🚔 HCSO PAA</button>
+  </div>
+  <div id="std-army" class="active"></div>
+  <div id="std-hcso"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ NUTRITION -->
+
+<div id="tab-nutrition" class="tab-content">
+  <div class="section-title">MEAL PLAN</div>
+  <div class="section-sub">200g protein daily. 2,600 cal. Sunday prep covers the full week.</div>
+  <div class="btn-row">
+    <button class="toggle-btn" onclick="showMeals('offday',this)">Sun–Tue (Off)</button>
+    <button class="toggle-btn active" onclick="showMeals('workday',this)">Wed–Sat (Work)</button>
+  </div>
+  <div id="macro-bars" class="card" style="margin-bottom:14px;"></div>
+  <div id="meal-label" style="font-size:11px;color:#555;margin-bottom:10px;"></div>
+  <div id="meals-display"></div>
+  <div class="success-box" style="margin-top:8px;">
+    <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:15px;color:#4ade80;margin-bottom:6px;">💧 WATER STRATEGY</div>
+    <div style="font-size:12px;color:#aaa;line-height:1.7;">Drink one full glass (16 oz) with every meal. That's 5 meals × 16 oz = 80 oz without tracking. Add electrolyte packets to make it taste better. Goal by month 2: a full gallon on training days.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ GROCERY -->
+
+<div id="tab-grocery" class="tab-content">
+  <div class="section-title">BI-WEEKLY GROCERY LIST</div>
+  <div class="section-sub">Covers 2 full weeks. Shop every other Sunday. Budget: $200–250 total.</div>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    <span style="font-size:12px;color:#888;">Every 2 Weeks Estimated Total</span>
+    <span style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:20px;color:#FFD700;">~$205–260</span>
+  </div>
+  <div id="grocery-display"></div>
+  <div class="warn">⚠️ Sam's Club membership ~$50/year pays for itself in 2 trips at bulk savings. Whey protein alone saves $15+ vs Walmart.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ SNACKS -->
+
+<div id="tab-snacks" class="tab-content">
+  <div class="section-title">SNACKS & BEVERAGES</div>
+  <div class="section-sub">Gas station approved picks + add-ons for your grocery list.</div>
+  <div id="snacks-display"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ EAT OUT -->
+
+<div id="tab-eatout" class="tab-content">
+  <div class="section-title">EATING OUT GUIDE</div>
+  <div class="section-sub">Life happens. Here's how to stay on track when you're not meal-prepped.</div>
+  <div id="eatout-display"></div>
+  <div class="info-box" style="margin-top:8px;">
+    <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:14px;color:#60a5fa;margin-bottom:8px;">📍 5 EMERGENCY RULES</div>
+    <div style="font-size:12px;color:#aaa;line-height:1.9;">
+      1. Grilled beats fried — always<br>
+      2. Sauce always on the side<br>
+      3. Skip fries, get fruit or nothing<br>
+      4. Hit protein target first — everything else secondary<br>
+      5. One bad meal doesn't ruin a week — next meal, back on track
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ SUPPLEMENTS -->
+
+<div id="tab-supps" class="tab-content">
+  <div class="section-title">DAILY SUPPLEMENTS</div>
+  <div class="section-sub">Science-backed. Each one chosen for your specific situation.</div>
+  <div id="supps-display"></div>
+  <div class="warn">⚠️ Disclose all supplements at Army MEPS. Creatine and protein are widely used by military members and are safe — but always tell them everything.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ PARKS -->
+
+<div id="tab-parks" class="tab-content">
+  <div class="section-title">PARK TRIP GUIDE</div>
+  <div class="section-sub">End of April. Active recovery days. Don't stress the training.</div>
+  <div id="parks-display"></div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════════
+
+const DAYS = [
+  {
+    day:"Sunday", type:"OFF DAY", label:"Strength — Lower Body + AFT Deadlift",
+    time:"9:00 AM – 10:45 AM", aftFocus:"MDL Deadlift + Plank",
+    warmup:[
+      "5 min slow walk on treadmill (2.5–3 mph, no incline yet)",
+      "Hip circles — feet shoulder width, hands on hips. Draw 10 slow large circles clockwise, then 10 counter-clockwise with your hips.",
+      "Leg swings — hold a wall with one hand. Swing one leg forward and back like a pendulum, 10 times. Switch legs.",
+      "Glute bridges — lie on back, knees bent, feet flat. Push hips up, squeeze glutes hard at top, hold 1 second. Lower slowly. 15 reps.",
+      "Bodyweight squats — feet shoulder-width. Sit back and down like a chair. Chest stays up. Stand back up. 10 reps."
+    ],
+    exercises:[
+      {name:"Hex Bar Deadlift (AFT Event)",sets:"4",reps:"5",note:"THIS IS YOUR AFT TRAINING. Load the hex bar light — 95 to 115 lbs month 1. Stand inside the bar, grip the handles, push the floor away from you as you stand up. Keep your chest up and back flat. Lower under control. Add 5 lbs each week if it felt manageable."},
+      {name:"Goblet Squat",sets:"3",reps:"10",note:"Hold one dumbbell vertically at your chest. Feet shoulder-width, toes slightly out. Sit all the way down between your knees. Drive up through your heels. Go slow — 3 seconds down, 1 second up."},
+      {name:"Romanian Deadlift (Dumbbells)",sets:"3",reps:"10",note:"Hold dumbbells in front of your thighs. Hinge at the hips — push your butt back while keeping your back flat. You should feel a stretch in your hamstrings. Stand back up by squeezing your glutes. This is NOT a squat — the bend is at the hip."},
+      {name:"Leg Press Machine",sets:"3",reps:"12",note:"Feet shoulder-width on the platform. Lower the sled until knees hit 90 degrees. Push through your heels, not your toes. Don't lock your knees at the top — keep a slight bend."},
+      {name:"Plank Hold (AFT Event)",sets:"4",reps:"20–30 sec",note:"AFT TRAINING. Get on your elbows and toes. Body must be a perfectly straight line — don't let hips sag or poke up. Squeeze your abs, glutes, and thighs simultaneously. Week 1 goal: 20 seconds per set. Add 5 seconds each week."},
+      {name:"Calf Raises (Standing)",sets:"3",reps:"15",note:"Builds shin and ankle strength. Stand on edge of a step or flat ground. Rise up on toes, pause 1 second at top, lower slowly. If left ankle hurts, do seated calf press on leg press machine instead."}
+    ],
+    cooldown:[
+      "Quad stretch — Stand on your right foot. Bend your left knee and grab your left ankle behind you. Pull your ankle toward your glute until you feel a stretch in the front of your thigh. Hold 30 seconds. Touch a wall if you wobble. Switch legs.",
+      "Seated hamstring stretch — Sit on the floor with both legs straight out in front. Reach hands toward your feet. Don't round your back aggressively — hinge from your hips. Hold 45 seconds. Feel the pull in the back of your thighs.",
+      "Pigeon pose — Start on all fours. Bring your right knee forward and place it behind your right wrist. Your right foot points toward your left hip. Extend left leg straight back. Lower your chest toward the floor as much as comfortable. Hold 45 seconds. This stretches your hip and glute. Switch sides.",
+      "Child's pose — Kneel on the floor, sit back toward your heels, reach both arms forward on the floor. Let forehead rest on the ground. Breathe deeply and let your lower back relax completely. Hold 60 seconds.",
+      "Ankle circles — Sit on a bench. Lift one foot and draw 10 large circles clockwise, then 10 counter-clockwise with your toes. Do both ankles. Pay extra attention to the left ankle.",
+      "Box breathing — Breathe in through nose 4 counts. Hold 4 counts. Out through mouth 4 counts. Hold 4 counts. Repeat 5 times. Signals your nervous system that training is over."
+    ],
+    c25k:null,
+    ankleNote:"⚠️ If left ankle feels tight during calf raises, substitute seated calf press on leg press machine. Ice ankle 15 min after session if any soreness."
+  },
+  {
+    day:"Monday", type:"OFF DAY", label:"Strength — Upper Body + Push-Up Training",
+    time:"9:00 AM – 10:30 AM", aftFocus:"HRP Push-Ups + Grip Strength (SDC)",
+    warmup:[
+      "5 min row machine at easy pace — just get blood moving, not racing",
+      "Band pull-aparts — hold a resistance band at shoulder height, arms straight. Pull both ends apart until arms form a T. Squeeze shoulder blades together at end. Return slowly. 15 reps.",
+      "Shoulder rolls — roll shoulders backward in slow large circles 10 times. Then forward 10 times.",
+      "Cat-cow — all fours. Arch your back toward ceiling like a scared cat (exhale). Then let back sag toward floor and lift your head (inhale). Alternate slowly, 10 reps.",
+      "Scapular push-ups — plank on hands. Without bending elbows, let shoulder blades pinch together (drop slightly), then push back up by spreading blades apart. 10 reps."
+    ],
+    exercises:[
+      {name:"Push-Up Practice (AFT Event)",sets:"4",reps:"Max clean reps",note:"AFT TRAINING. Month 1: do them from your knees if needed — but always lower your chest all the way to the floor and push all the way up. For AFT, you release your hands off the ground at the bottom — practice that now. Track your max reps every week."},
+      {name:"Dumbbell Bench Press",sets:"3",reps:"10",note:"Lie on a flat bench. Hold dumbbells over your chest. Lower them slowly until your elbows hit bench level. Push straight back up. This builds the pushing muscles needed for push-ups."},
+      {name:"Cable Row (Seated)",sets:"3",reps:"10",note:"Sit at cable row machine, feet on platform, knees slightly bent. Pull handle to your belly button. At end, squeeze shoulder blades together and hold 1 second. Slowly let weight return. Don't let your back round."},
+      {name:"Lat Pulldown",sets:"3",reps:"12",note:"Grip bar wider than shoulder-width. Pull it to upper chest while leaning back slightly. Squeeze lats at the bottom. Return slowly. Think about pulling your elbows into your pockets."},
+      {name:"Dumbbell Shoulder Press",sets:"3",reps:"10",note:"Sit on bench with back support. Hold dumbbells at shoulder height. Press straight up overhead. Lower back to shoulder height. Keep core braced so you don't arch your lower back."},
+      {name:"Farmer's Carry (SDC Prep)",sets:"3",reps:"50 steps",note:"SDC TRAINING. Pick up the heaviest dumbbells you can hold and walk 50 steps. Back straight, shoulders back, head up. In the AFT Sprint-Drag-Carry you carry 40 lb kettlebells 50 meters. Build toward that."},
+      {name:"Dead Bug",sets:"3",reps:"8 each side",note:"Lie on back. Arms straight toward ceiling. Knees at 90 degrees. Press lower back HARD into floor — it must stay flat the whole time. Slowly lower right arm and left leg toward floor simultaneously. Don't touch floor. Return. Switch sides."}
+    ],
+    cooldown:[
+      "Doorway chest stretch — Stand in a doorway. Place both forearms on the door frame (elbows at 90 degrees). Step one foot through the opening. Lean your chest gently forward. Hold 30 seconds. You should feel a stretch across your chest and front of your shoulders. Critical after pushing exercises.",
+      "Cross-body shoulder stretch — Bring your right arm across your chest. Use your left hand to gently pull it toward your body. Keep your right arm straight and shoulder down. Hold 30 seconds. Feel it in the back of the shoulder. Switch arms.",
+      "Lat stretch on the rack — Stand at a cable machine or squat rack. Grip a post at about hip height. Step back and shift your weight to one side, letting your lat (the big muscle on the side of your back) stretch out. Hold 30 seconds each side.",
+      "Wrist flexor stretch — Extend your right arm palm-up. Use left hand to gently bend fingers back toward your body. Hold 20 seconds. Important after all the gripping. Switch hands.",
+      "Neck side stretch — Tilt right ear toward right shoulder. Place right hand gently on the left side of your head — don't pull hard. Let the weight of your hand slowly deepen the stretch. Hold 30 seconds each side. Never force neck stretches.",
+      "5 deep breaths in through nose, out through mouth. You're done."
+    ],
+    c25k:null, ankleNote:null
+  },
+  {
+    day:"Tuesday", type:"OFF DAY", label:"C25K Run + Ankle & Shin Care",
+    time:"9:30 AM – 10:30 AM", aftFocus:"2MR Two-Mile Run + SDC Conditioning",
+    warmup:[
+      "2 min very slow walk — don't skip this, cold muscles = shin splint flare",
+      "Ankle circles — seated or standing, draw 10 big circles each direction with each foot",
+      "Heel-to-toe walk — walk 20 steps on just your heels, then 20 steps on just your toes. This strengthens the shins directly.",
+      "High knees in place — march lifting your knees above your waist, 20 total. Swing your arms like you're running.",
+      "Hip flexor lunge — step right foot forward into a lunge, drop left knee to ground. Both hands on right knee. Hold 30 seconds. Feel the stretch in front of left hip. Switch legs."
+    ],
+    exercises:[
+      {name:"C25K Interval Run",sets:"1",reps:"20–28 min",note:"See C25K progression below for your current week's pattern. RUN ON GRASS OR A SOFT SURFACE whenever possible. Keep pace VERY easy — if you can't speak a full sentence, you're going too fast. This is not a race yet."},
+      {name:"Shin Foam Roll",sets:"1",reps:"2 min each leg",note:"SHIN SPLINT CARE. Sit on floor, get on all fours with your shin resting on the foam roller. Roll SLOWLY from just below the knee to just above the ankle. Roll on the fleshy muscle beside the shinbone — NEVER roll on the bone itself. Stop on sore spots for 10–15 seconds."},
+      {name:"Resistance Band Clamshells",sets:"3",reps:"15 each side",note:"Lie on your side, resistance band just above knees. Knees bent 45 degrees, feet together. Open top knee upward like a clam opening. Keep feet stacked. Close slowly. Strengthening hips reduces stress on your shins when running."},
+      {name:"Ankle Alphabet",sets:"2",reps:"Full A–Z each foot",note:"Sit or lie down. Lift one foot. Using just your ankle, draw every letter of the alphabet in the air with your toes. Go slowly and make big letters. Both feet. This is REHAB for your ankle history and prevents future sprains."}
+    ],
+    cooldown:[
+      "Shin stretch — Kneel on a soft surface (use a mat or folded towel). The tops of your feet are flat on the floor. Sit your bodyweight back onto your heels so you feel a stretch along the front of your shins and tops of your feet. Hold 30 seconds. If ankles hurt, place a rolled towel under them for support.",
+      "Standing calf stretch — Face a wall. Both hands on it. Step your right foot back about 3 feet. Keep your right heel pressed flat to the floor. Lean your body toward the wall. Feel a deep stretch in your right calf. Hold 40 seconds. Switch legs. Tight calves = shin splints — this is prevention.",
+      "Supine figure-4 stretch — Lie on your back, knees bent, feet flat. Cross right ankle over left knee. Flex right foot (point toes toward your shin). Lift left foot off floor and pull left thigh toward your chest. Hold 45 seconds. Feel it deep in right glute and hip. Switch sides.",
+      "Ice protocol — If your left ankle OR shins feel sore after running, apply ice wrapped in a thin cloth for 15 minutes. Never apply ice directly to skin. Elevation (foot above heart level) while icing also reduces swelling."
+    ],
+    c25k:{week:1, session:1, pattern:"Walk 90 sec / Jog 60 sec × 8 rounds"},
+    ankleNote:"⚠️ Run on grass when possible. If left ankle swells or sharp pain occurs, stop and walk home. Replace run with 20 min elliptical or bike if needed."
+  },
+  {
+    day:"Wednesday", type:"WORK DAY", label:"Full Body Power + SDC & Agility",
+    time:"8:00 AM – 9:30 AM", aftFocus:"SDC Sprint-Drag-Carry + MDL Power",
+    warmup:[
+      "5 min treadmill walk at incline 3–4, pace 3 mph",
+      "World's greatest stretch — push-up position. Step right foot forward beside right hand. Drop left knee to ground. Rotate right arm toward ceiling and look up. Hold 3 seconds. Back to start, repeat left side. 5 each side.",
+      "Inchworm — stand straight, bend forward, walk hands out to push-up position. Hold 1 second. Walk feet toward hands. Stand up. That's 1 rep. Do 5 reps.",
+      "Lateral shuffles — half squat position. Shuffle sideways 10 steps left, then 10 steps right. Stay low. This mimics the SDC lateral portion."
+    ],
+    exercises:[
+      {name:"Hex Bar Deadlift (AFT/Power)",sets:"4",reps:"5",note:"AFT EVENT. Same as Sunday but going heavier each week. If Sunday was 115 lbs, try 120–125 lbs today. This is your strength day — rest 2–3 minutes between sets so you can lift heavy."},
+      {name:"Kettlebell Farmer's Carry (SDC)",sets:"4",reps:"50 steps heavy",note:"SDC TRAINING. Use the heaviest kettlebells you can carry with good posture for 50 steps. In the AFT, you carry 40 lb kettlebells 50 meters. Start wherever you can and build. Walk fast."},
+      {name:"Lateral Shuffle Sprint (SDC)",sets:"4",reps:"10m each direction",note:"SDC TRAINING. Half-squat. Shuffle sideways 10 meters, touch the floor, shuffle back. Stay low the whole time. Rest 60 seconds between sets. This is the lateral portion of the Sprint-Drag-Carry."},
+      {name:"Dumbbell Row",sets:"3",reps:"10 each arm",note:"Left knee and hand on a bench. Right foot on floor. Hold dumbbell in right hand. Pull it up to your hip — not your shoulder. Elbow drives toward ceiling. Lower slowly. Builds pulling strength for dragging the sled in the SDC."},
+      {name:"Push-Up (AFT Practice)",sets:"3",reps:"Max clean reps",note:"Always practice. Always release hands at the bottom. Track your numbers — you should see improvement week to week."},
+      {name:"Hanging Knee Raise",sets:"3",reps:"10",note:"Hang from pull-up bar with both hands. Brace core hard. Bring both knees toward your chest. Lower slowly — don't swing. If you swing, you're not doing the work."}
+    ],
+    cooldown:[
+      "Hip flexor stretch — Kneel on your left knee with right foot flat on floor in front of you. Push your hips slightly forward until you feel a deep stretch in the front of your left hip and thigh. Raise left arm overhead and lean slightly right to deepen it. Hold 45 seconds each side. Critical for runners — tight hip flexors cause lower back pain.",
+      "Thoracic rotation — Sit on floor, knees bent, feet flat. Hands behind head. Rotate upper body to the right as far as comfortable. Hold 2 seconds. Return. Rotate left. 10 each side. Loosens your thoracic spine which gets compressed from sitting at work.",
+      "Supine hamstring stretch — Lie on your back. Bring right knee to chest then extend right leg toward the ceiling. Hold your thigh or calf (not the knee joint). Hold 45 seconds. Feel the pull in the back of the leg. Switch sides.",
+      "Foam roll upper back — Foam roller horizontal under your mid-back. Arms crossed over chest. Lean back over it and let gravity open your thoracic spine. Slowly roll up and down from shoulder blades to mid-back for 2 minutes. Don't roll on your lower back.",
+      "Wrist and forearm shake-out — Shake your hands loosely for 30 seconds, then open and close your fists 10 times. After all that gripping and carrying your forearms need this."
+    ],
+    c25k:null, ankleNote:null
+  },
+  {
+    day:"Thursday", type:"WORK DAY", label:"C25K Run + Core & Plank Training",
+    time:"8:00 AM – 9:00 AM", aftFocus:"PLK Plank + 2MR Run",
+    warmup:[
+      "2 min slow neighborhood walk before any faster pace",
+      "Leg swings — 10 forward-back, 10 side-to-side each leg. Hold a fence or wall for balance.",
+      "Ankle circles — 10 each direction each foot.",
+      "March with high knees — 30 seconds in place, lifting knees high and pumping arms."
+    ],
+    exercises:[
+      {name:"C25K Interval Run",sets:"1",reps:"20–28 min",note:"Session 2 of this week's C25K pattern. Same protocol as Tuesday. Your legs may feel heavier today — that's normal. Slow down further if needed. Getting through the interval is more important than pace."},
+      {name:"Plank Hold (AFT Practice)",sets:"4",reps:"Build toward 1:20",note:"AFT EVENT. After your run, do 4 plank holds. Start with whatever you can hold with perfect form. Week 1 goal: 20–30 sec per set. Add 5 seconds every week. Perfect form ALWAYS beats longer sloppy holds."},
+      {name:"Bicycle Crunches",sets:"3",reps:"20 total",note:"Lie on back, hands lightly behind head. Bring right elbow toward left knee while extending right leg. Switch. Move slow — 2 seconds each side. Feel your obliques working."},
+      {name:"Glute Bridge",sets:"3",reps:"15",note:"Lie on back, feet flat, knees bent. Push hips all the way to the ceiling. Squeeze hard at top for 2 seconds. Lower slowly. Strengthens glutes and lower back which stabilize your running stride."},
+      {name:"Dead Bug",sets:"2",reps:"8 each side",note:"Lower back stays pinned to floor. Opposite arm and leg lower simultaneously. Slow and controlled."}
+    ],
+    cooldown:[
+      "Standing shin stretch — Stand and place the top of your right foot on the floor behind you (toes down, top of foot flat). Apply gentle downward pressure so you feel the stretch along the shin. Hold 30 seconds. Be very gentle. Immediately reduces shin splint tension after a run.",
+      "Downward dog — From a push-up position, push your hips up toward the ceiling. Try to push your heels toward the floor (they don't need to touch). Hold 45 seconds. Stretches calves, hamstrings, and Achilles all at once — perfect after running.",
+      "Supine knee-to-chest — Lie on your back. Pull right knee gently to chest and hold with both hands. Keep left leg flat on the floor. Hold 30 seconds. Releases lower back tension from running. Switch legs.",
+      "Slow breathing cool-down — Lie flat on your back. Close your eyes. Take 5 very slow deep breaths. This is not optional — heart rate recovery after a run benefits hugely from this. Stay here 2 minutes minimum."
+    ],
+    c25k:{week:1, session:2, pattern:"Walk 90 sec / Jog 60 sec × 8 rounds"},
+    ankleNote:"⚠️ This is run day 2. If left ankle is sore from Tuesday, replace with 20 min bike or elliptical. Never run through ankle pain."
+  },
+  {
+    day:"Friday", type:"WORK DAY", label:"Upper Body + Wall & Obstacle Prep",
+    time:"8:00 AM – 9:30 AM", aftFocus:"HRP Push-Ups + HCSO Wall Climb",
+    warmup:[
+      "5 min row machine at comfortable pace",
+      "Arm circles — big backward circles 20 times, then forward 20 times. Warms the rotator cuff.",
+      "Band pull-aparts — 15 reps",
+      "Scapular push-ups — 10 reps from plank position",
+      "Thoracic extension over foam roller — roller horizontal under your mid-back. Let head fall back. Open your chest. Hold 30 seconds."
+    ],
+    exercises:[
+      {name:"Incline Dumbbell Press",sets:"3",reps:"10",note:"Set bench to 30–45 degree incline. Press dumbbells from shoulder level to overhead. Builds upper chest — important for pushing yourself up and over walls for HCSO PAA."},
+      {name:"Assisted Pull-Up or Lat Pulldown",sets:"3",reps:"8",note:"HCSO PREP. Use the assisted pull-up machine or lat pulldown. Eventually you need to pull your bodyweight over a wall. Start building this pulling strength now. Full range of motion every rep."},
+      {name:"Box Jump (HCSO Wall Prep)",sets:"3",reps:"8",note:"HCSO PAA TRAINING. Use a low box (12–18 inches) in month 1. Jump with both feet, land softly bending knees to absorb impact. Step down — never jump down. This builds explosive leg power you need to clear a 4-foot wall."},
+      {name:"Push-Up (AFT Practice)",sets:"3",reps:"Max clean reps",note:"Third push-up session this week. Track your number again. You'll see it climbing."},
+      {name:"Face Pulls (Cable)",sets:"3",reps:"15",note:"Attach a rope to a cable at face height. Pull rope toward your face, separating the two ends at the end of the motion. Elbows flare out. Protects your shoulder joint — important for longevity."},
+      {name:"EZ Bar Curl",sets:"3",reps:"12",note:"Grip the EZ bar on the angled portion. Curl up to shoulder height, squeeze, lower in 3 seconds. Builds arm strength for carrying and climbing."},
+      {name:"Tricep Rope Pushdown",sets:"3",reps:"12",note:"Cable machine, rope attachment at upper position. Elbows locked at your sides. Push down and separate the rope at the bottom. Squeeze triceps. Return slowly."}
+    ],
+    cooldown:[
+      "Pec stretch over foam roller — Lie with the foam roller going vertically along your spine from head to tailbone. Let both arms fall out to the sides like a T. Hold this passive stretch for 90 seconds. Gravity does the work. You should feel your chest opening up. Breathe deeply.",
+      "Doorway lat stretch — Stand sideways to a door frame. Grip it at shoulder height with your far hand. Step away and let your bodyweight stretch your lat (the large muscle on the side of your back). Hold 30 seconds each side.",
+      "Wrist circles — Both hands in front of you. Make fists and rotate your wrists 10 circles each direction. Then open hands and stretch fingers wide. Repeat 3 times. After all the pulling and pushing your wrists need this.",
+      "Neck stretch sequence — (1) Look down at chest, hold 20 sec. (2) Look up at ceiling, hold 20 sec. (3) Right ear to right shoulder, 20 sec. (4) Left ear to left shoulder, 20 sec. Never force or crank on your neck.",
+      "5 min easy walk — Never go straight from intense lifting to sitting in a car. Walk at 2.5 mph for 5 minutes."
+    ],
+    c25k:null, ankleNote:null
+  },
+  {
+    day:"Saturday", type:"WORK DAY", label:"C25K Run + Full Mobility Session",
+    time:"8:00 AM – 9:15 AM", aftFocus:"2MR Run + Full Recovery",
+    warmup:[
+      "2 min slow walk",
+      "Heel walks — 20 steps on heels only (toes off ground). Directly strengthens shin muscles.",
+      "Toe walks — 20 steps on toes only. Builds calf and Achilles resiliency.",
+      "Hip flexor lunge — 30 seconds each side",
+      "Ankle circles — 10 each direction each foot"
+    ],
+    exercises:[
+      {name:"C25K Interval Run",sets:"1",reps:"20–28 min",note:"Session 3 — last run of the week! After this you move to next week's harder interval. You're building the base for a sub-19:00 two-mile run. Trust the process."},
+      {name:"Full Body Foam Roll",sets:"1",reps:"10–12 min total",note:"Recovery investment. Roll each area SLOWLY — 60 to 90 seconds per spot. Areas: quads (front of thighs), IT band (outer thigh), calves, upper back, and glutes. Stop and hold on any sore spot for 20–30 extra seconds."}
+    ],
+    cooldown:[
+      "Child's pose — Kneel, sit back toward heels, arms extended fully forward on the floor, forehead down. Breathe in deeply and feel your lower back expand. Breathe out and sink deeper. Hold 60–90 seconds. The single best recovery stretch you can do.",
+      "Seated forward fold — Sit on floor, legs straight. Hinge forward from hips and reach toward your feet. Don't pull hard — let gravity slowly lengthen your hamstrings. Hold 60 seconds. Every week you'll get a little further.",
+      "Supine twist — Lie on your back. Pull right knee to chest, then let it cross over your body to the left side. Extend right arm to the right and look right. Hold 45 seconds. Releases lower back and IT band. Switch sides.",
+      "Figure-4 glute stretch — Lie on back. Cross right ankle over left knee. Pull left thigh toward your chest. Hold 45 seconds each side. Your glutes will be thanking you.",
+      "Ankle icing protocol — Ice both ankles lightly (especially left) for 10 minutes after this third run of the week. Even if there's no pain, this is preventive care. It's what pro athletes do.",
+      "This is your hardest training week behind you. Rest well tonight."
+    ],
+    c25k:{week:1, session:3, pattern:"Walk 90 sec / Jog 60 sec × 8 — WEEK 1 COMPLETE!"},
+    ankleNote:"⚠️ Third run day. If ankle has been sore all week, do 20 min bike instead today and address it before next week."
+  }
+];
+
+const C25K_DATA = [
+  {week:1, pattern:"Walk 90s / Run 60s × 8", run:"8 min", note:"Just finishing is the win"},
+  {week:2, pattern:"Walk 2min / Run 90s × 6", run:"9 min", note:"Tiny step up — you've handled harder"},
+  {week:3, pattern:"Walk 90s / Run 2min × 6", run:"12 min", note:"Running more than walking now"},
+  {week:4, pattern:"Walk 1min / Run 3min × 5", run:"15 min", note:"Ankle check week — scale back if needed"},
+  {week:5, pattern:"Walk 1min / Run 4min × 4", run:"16 min", note:"Halfway there"},
+  {week:6, pattern:"Walk 1min / Run 5min × 4", run:"20 min", note:"Almost fully running"},
+  {week:7, pattern:"Run 20min continuous", run:"20 min", note:"First real run — huge milestone"},
+  {week:8, pattern:"Run 25min continuous", run:"25 min", note:"5K is close now"},
+  {week:9, pattern:"Run 30min continuous", run:"30 min", note:"5K complete. Sub-19min 2-mile begins"}
+];
+
+const AFT_EVENTS = [
+  {name:"3-Rep Max Deadlift (MDL)",pass:"150 lbs",good:"190 lbs",great:"230+ lbs",how:"Hex bar deadlift. 3 reps at max weight. Trained every Sunday & Wednesday.",beginner:"Start 95–115 lbs month 1. Add 5–10 lbs per week.",color:"#FFD700"},
+  {name:"Hand-Release Push-Ups (HRP)",pass:"19 reps",good:"30 reps",great:"42+ reps",how:"Lower chest to ground, release hands, push back up. Timed 2 minutes.",beginner:"Month 1: knee push-ups. Month 2: build to 10 full. Month 3: push for 19+.",color:"#4ade80"},
+  {name:"Sprint-Drag-Carry (SDC)",pass:"Under 2:22",good:"Under 2:05",great:"Under 1:50",how:"5 × 50m shuttles: sprint, drag 90lb sled, lateral shuffle, carry 40lb kettlebells, sprint.",beginner:"Train with farmer's carries, lateral shuffles, and sprint intervals. Direct SDC simulation month 2+.",color:"#60a5fa"},
+  {name:"Plank (PLK)",pass:"1:20",good:"2:00",great:"3:00+",how:"Straight line from head to heels. No sagging hips. Timed.",beginner:"Month 1: build to 30 sec. Month 2: 60 sec. Month 3: 1:20+.",color:"#f97316"},
+  {name:"2-Mile Run (2MR)",pass:"19:00",good:"17:00",great:"15:30",how:"Flat outdoor course. C25K builds directly toward this.",beginner:"C25K gets you to 30 min continuous running by week 9. Pace work begins month 2.",color:"#a78bfa"}
+];
+
+const HCSO_EVENTS = [
+  {name:"Weapon Load",desc:"Load 7 dummy rounds into a magazine. Tests fine motor skill under stress.",train:"Grip strength exercises — farmer's carries, dead hangs, towel pull-ups.",color:"#FFD700"},
+  {name:"130-ft Run to Wall Climb",desc:"Sprint 130 feet then scale a 4-foot solid wall without assistance.",train:"Box jumps, step-ups, explosive leg training. Also improves with weight loss.",color:"#4ade80"},
+  {name:"Stair Climb (70 steps)",desc:"Sprint 100 feet, then run 40 feet to stairs. Complete 70 steps (up-up-down-down = 1 step).",train:"Stair climber machine, step-up exercises, leg press endurance sets.",color:"#60a5fa"},
+  {name:"Window Entry",desc:"Run 100 feet then climb through a window opening.",train:"Core strength, hip flexibility, agility ladder drills. Pigeon pose for hip mobility.",color:"#f97316"},
+  {name:"Overall Cardiovascular Endurance",desc:"The PAA is a continuous obstacle course — cardio is the #1 factor.",train:"C25K program and HIIT days directly prepare you for this. Losing weight helps enormously.",color:"#a78bfa"}
+];
+
+const MEALS = {
+  workday: {
+    label:"Work Days (Wed–Sat) | Work 2 PM–12 AM",
+    items:[
+      {time:"8:00 AM",name:"Pre-Workout Meal",foods:["1.5 cups oatmeal (dry)","1 banana","1.5 scoops whey protein in water (45g protein)"],cal:580,prot:50,carb:68,fat:8,prep:"Cook oats in microwave: add oats + 2 cups water to a microwave-safe bowl. Microwave 2–3 minutes, stir halfway. While oats cool, shake protein powder in a shaker bottle with 12–14 oz water. Slice banana on top of oats. Eat oats first, drink protein right after. Drink a full glass of water with this meal."},
+      {time:"11:30 AM",name:"Post-Workout Lunch",foods:["7 oz grilled chicken breast","1.5 cups white rice (cooked from Sunday prep)","1 tbsp olive oil drizzled on top","Garlic powder + salt + hot sauce"],cal:680,prot:55,carb:65,fat:13,prep:"Pre-made from Sunday prep. Microwave the rice and chicken 2–3 minutes. Add olive oil after reheating (don't microwave the oil). Season with garlic powder, salt, and hot sauce. Eat within 60 minutes of finishing your workout — your muscles are craving protein right now."},
+      {time:"4:00 PM",name:"Work Meal #1 (Pack in Bag)",foods:["2 large flour tortillas","5 oz pre-cooked seasoned ground beef","2 tbsp shredded cheese","2 tbsp sour cream","2 tbsp salsa"],cal:600,prot:38,carb:46,fat:22,prep:"From Sunday prep. Pack the ground beef in a small container. Pack tortillas flat. At work, microwave beef 90 seconds. Build your tacos right there. No utensils needed. Drink water with this, not soda."},
+      {time:"8:00 PM",name:"Work Meal #2 (Pack in Bag)",foods:["1 cup Greek yogurt plain","1 scoop whey protein mixed into yogurt (25g protein)","1 apple (sliced)","2 tbsp peanut butter","1 tbsp honey"],cal:480,prot:45,carb:38,fat:13,prep:"Mix the dry protein powder directly into the Greek yogurt with a spoon before you leave for work. Pack in a container with a lid. Slice the apple and pack separately. At 8 PM, stir in honey. Dip apple slices in peanut butter. Zero cooking. Zero reheating."},
+      {time:"12:30 AM",name:"Post-Work Recovery",foods:["1 scoop casein or whey protein","1 cup low-fat milk","1 tbsp peanut butter"],cal:340,prot:32,carb:18,fat:11,prep:"Shake protein in milk when you walk through the door. Eat a tablespoon of peanut butter straight from the jar. Casein digests slowly and feeds muscles while you sleep — perfect for your 12 AM work nights. Then get to bed."}
+    ]
+  },
+  offday: {
+    label:"Off Days (Sun–Tue) | No Work",
+    items:[
+      {time:"9:00 AM",name:"Pre-Workout Breakfast",foods:["3 whole eggs scrambled","3 egg whites (adds protein fewer calories)","2 slices whole wheat toast","1 banana","1 scoop whey protein in water on the side"],cal:620,prot:52,carb:58,fat:18,prep:"Crack 3 whole eggs + 3 egg whites into a bowl. Whisk with a fork until fully mixed. Pour into pan with a tiny bit of butter on medium heat. Use a spatula to push eggs gently from the edges toward the center. Remove from heat when they still look slightly wet — they'll finish cooking from residual heat. Toast bread while eggs cook. Done in 8 minutes."},
+      {time:"12:30 PM",name:"Post-Workout Lunch",foods:["7 oz chicken thigh (baked from Sunday prep)","1.5 cups brown rice","1 tbsp butter stirred in","BBQ sauce or hot sauce to taste"],cal:660,prot:48,carb:62,fat:18,prep:"From Sunday prep. Microwave rice and chicken 2–3 minutes, covered. Stir in butter after — it melts right in and adds flavor. Add sauce after reheating so it doesn't get bitter. This is your biggest meal of the day — eat it all."},
+      {time:"3:30 PM",name:"Afternoon Snack",foods:["3 oz deli turkey slices","2 slices whole wheat bread","1 slice American cheese","2 tbsp mayo","1 scoop whey protein in water"],cal:480,prot:42,carb:34,fat:16,prep:"Build the sandwich — turkey, cheese, mayo. No cooking. Drink the protein shake with it. This keeps your protein hitting your muscles consistently throughout the day instead of all at once at dinner."},
+      {time:"6:30 PM",name:"Dinner",foods:["6 oz 93% lean ground beef patty","1 whole wheat burger bun","1 slice cheese","Ketchup + mustard","1 apple on the side"],cal:580,prot:46,carb:38,fat:19,prep:"Form ground beef into a patty. Season with salt, pepper, and garlic powder on both sides. Heat pan on medium-high. Cook 4–5 minutes per side. Let it rest on the plate 2 minutes before eating so juices redistribute. Toast the bun while the burger rests."},
+      {time:"9:00 PM",name:"Evening Protein Snack",foods:["1 cup cottage cheese","1 scoop protein powder stirred in","1 tsp cinnamon","Sliced apple on top optional"],cal:320,prot:42,carb:16,fat:5,prep:"Scoop cottage cheese. Mix in protein powder and cinnamon. If you have an apple, slice it on top. Eat it cold. This high-protein slow-digesting snack feeds muscles while you sleep — especially important on heavy lifting days."}
+    ]
+  }
+};
+
+const GROCERY_DATA = [
+  {
+    store:"Sam's Club", emoji:"🏪", color:"#0067a0", budget:"$130–155",
+    note:"Bulk HQ. Buy enough for 2 full weeks here.",
+    items:[
+      {item:"Chicken Breast (frozen 10 lb bag)",qty:"1 bag",est:"$22–26",use:"Main protein — all week lunches & dinners"},
+      {item:"Ground Beef 80/20 (5 lb pack)",qty:"1",est:"$18–22",use:"Taco bowls, burgers — covers 2 weeks"},
+      {item:"Chicken Thighs boneless (4–5 lb)",qty:"1 bag",est:"$10–14",use:"Off day dinners — more flavorful than breast"},
+      {item:"Large Eggs (3 dozen)",qty:"3 dozen",est:"$12–15",use:"Breakfast 3x/week × 2 weeks"},
+      {item:"Egg Whites (large carton)",qty:"1",est:"$8–10",use:"Add to scrambled eggs for protein boost"},
+      {item:"White Rice (20 lb bag)",qty:"1 (lasts 2+ months)",est:"$12–14",use:"Primary carb source"},
+      {item:"Oatmeal (large canister)",qty:"1",est:"$7–9",use:"Pre-workout breakfast every training morning"},
+      {item:"Whey Protein (5 lb)",qty:"1 (covers 3–4 weeks)",est:"$48–58",use:"CRITICAL — need 200g protein daily"},
+      {item:"Greek Yogurt Plain (large tub)",qty:"2",est:"$8–10 each",use:"Work snack — 2 containers = 2 weeks"},
+      {item:"Cottage Cheese (large)",qty:"2",est:"$6–7 each",use:"Evening snack both weeks"},
+      {item:"Peanut Butter (2 pack)",qty:"1 pack",est:"$10–12",use:"Snacks + fat source"},
+      {item:"Low-Fat Milk (2 gallons)",qty:"2",est:"$4–5 each",use:"Protein shakes for 2 weeks"},
+      {item:"Deli Turkey (2 lb pack)",qty:"2",est:"$10–12 each",use:"Off day sandwiches — 1 pack per week"},
+      {item:"Shredded Cheese (large bag)",qty:"1",est:"$8–10",use:"Tacos, burgers — lasts 2 weeks"},
+      {item:"Bananas (3 bunches)",qty:"3",est:"$3–4 each",use:"Pre-workout carbs + potassium"},
+      {item:"Apples (2 bags)",qty:"2 bags",est:"$5–7 each",use:"Snacks + fiber — one bag per week"},
+      {item:"Water Bottles (case of 40)",qty:"1 case",est:"$5–7",use:"Hydration — carry one everywhere"},
+      {item:"Sparkling Water (case)",qty:"1 case",est:"$6–8",use:"Soda substitute — flavored, zero sugar/calories"}
+    ]
+  },
+  {
+    store:"Aldi", emoji:"🛍️", color:"#e31837", budget:"$30–40",
+    note:"Better price than Walmart, decent quality. Quick trip.",
+    items:[
+      {item:"Whole Wheat Bread (2 loaves)",qty:"2",est:"$2–3 each",use:"Sandwiches + toast — 1 loaf per week"},
+      {item:"Whole Wheat Burger Buns (2 packs)",qty:"2",est:"$2 each",use:"Burger nights across both weeks"},
+      {item:"Flour Tortillas (2 large packs)",qty:"2",est:"$2–3 each",use:"Work taco meals — 1 pack per week"},
+      {item:"Brown Rice (2 lb bags)",qty:"3",est:"$2–3 each",use:"Off day variety from white rice"},
+      {item:"Sour Cream (2)",qty:"2",est:"$2 each",use:"Taco topping — 1 per week"},
+      {item:"Honey (bottle)",qty:"1",est:"$3–4",use:"Add to yogurt — lasts both weeks"},
+      {item:"Olive Oil",qty:"1 bottle",est:"$4–5",use:"Cooking chicken, drizzling on rice"},
+      {item:"Apple Juice or OJ (half gallon x2)",qty:"2",est:"$3 each",use:"Off day breakfast drink"},
+      {item:"Butter (box)",qty:"1",est:"$3–4",use:"Eggs, rice flavor"}
+    ]
+  },
+  {
+    store:"Walmart", emoji:"🛒", color:"#0071CE", budget:"$45–65",
+    note:"Seasonings, supplements, beverages, and snack staples.",
+    items:[
+      {item:"Taco Seasoning (3 packets or jar)",qty:"3 packets",est:"$1 each",use:"Ground beef both weeks"},
+      {item:"Garlic Powder (large)",qty:"1",est:"$2–3",use:"Season everything — lasts weeks"},
+      {item:"Salt & Pepper",qty:"1 set",est:"$2–3",use:"Base seasoning"},
+      {item:"Hot Sauce (Frank's or Cholula)",qty:"1 bottle",est:"$3",use:"Flavor without calories"},
+      {item:"BBQ Sauce",qty:"1",est:"$3",use:"Chicken thigh nights"},
+      {item:"Salsa (jar)",qty:"2",est:"$3 each",use:"Taco topping — 1 per week"},
+      {item:"Ketchup + Mustard",qty:"1 each",est:"$2–3 each",use:"Burger nights"},
+      {item:"Mayo",qty:"1",est:"$3",use:"Sandwich spread"},
+      {item:"Cinnamon",qty:"1",est:"$2",use:"Cottage cheese snack"},
+      {item:"Quest Protein Bars (box of 12)",qty:"1 box",est:"$22–26",use:"On-the-go protein snack — 20g protein, low sugar"},
+      {item:"Rice Cakes (plain or lightly salted)",qty:"2 bags",est:"$3 each",use:"Light snack — low calorie, pairs with peanut butter"},
+      {item:"Jerky (beef or turkey, low sodium)",qty:"2 bags",est:"$6–8 each",use:"Gas station-quality snack at home prices"},
+      {item:"Protein Shake RTD (Fairlife or Premier Protein)",qty:"6 pack",est:"$10–12",use:"Grab-and-go 30g protein — perfect for busy days or car rides"},
+      {item:"Gatorade Zero (8 pack)",qty:"1 pack",est:"$7–9",use:"Electrolytes during runs — zero sugar, no empty calories"},
+      {item:"Body Armor Lyte (8 pack)",qty:"1 pack",est:"$8–10",use:"Better electrolytes than regular Gatorade, lower sugar"},
+      {item:"Creatine Monohydrate (500g)",qty:"1 (~3 months supply)",est:"$20–25",use:"5g daily — strength + SDC performance"},
+      {item:"Multivitamin (90 count)",qty:"1",est:"$8–12",use:"Fill nutrition gaps — 1 per day"},
+      {item:"Vitamin D3 2000 IU (90 count)",qty:"1",est:"$5–8",use:"Energy + immunity — critical for night workers"},
+      {item:"Fish Oil Omega-3 (120 softgels)",qty:"1",est:"$8–12",use:"Joint health — ankles and shins"},
+      {item:"Electrolyte Packets (box 30)",qty:"1",est:"$10–15",use:"Mix in water daily — makes hydration easy"}
+    ]
+  }
+];
+
+const SNACKS_DATA = [
+  {
+    cat:"⛽ GAS STATION — Best Picks",
+    note:"You're going to stop at gas stations. Here's what to grab and what to skip.",
+    items:[
+      {name:"Beef or Turkey Jerky",pick:"Look for: low sodium, no added sugar. Brands: Jack Link's, Oberto, Epic",macros:"~80–120 cal / 14g protein per oz",why:"Best gas station protein source. Keep a bag in your car permanently.",avoid:false},
+      {name:"Premier Protein or Fairlife Shake",pick:"Usually in the cold section near the drinks",macros:"~160 cal / 30g protein",why:"Best ready-to-drink option at a gas station. Grab this over anything else.",avoid:false},
+      {name:"Hard Boiled Eggs (if available)",pick:"Usually sold in 2-packs near the register",macros:"~140 cal / 12g protein",why:"Perfect macro food. Not every gas station has these but grab them when you see them.",avoid:false},
+      {name:"Quest Bar or KIND Protein Bar",pick:"Check the protein bar section — usually near candy",macros:"~200 cal / 20g protein",why:"Not all bars are equal. Quest and KIND are the best options. Avoid bars that are basically candy.",avoid:false},
+      {name:"Peanut Butter Crackers (small pack)",pick:"Lance or Austin brand — 6 cracker packs",macros:"~190 cal / 5g protein",why:"Low protein but quick energy. Use as a last resort, not a habit.",avoid:false},
+      {name:"Mixed Nuts or Almonds",pick:"Single serve packs — Blue Diamond, Planters",macros:"~170 cal / 5g protein / 15g fat",why:"Healthy fats, filling, and they don't go bad in your car. Keep one in the glovebox.",avoid:false},
+      {name:"SKIP: Hot Dogs / Roller Grill Items",pick:"",macros:"High sodium, mystery meat, often 300+ cal",why:"Skip these. They wreck your sodium levels and won't keep you full.",avoid:true},
+      {name:"SKIP: Regular Energy Drinks",pick:"",macros:"200+ mg caffeine + 40g+ sugar",why:"Red Bull, Monster, Rockstar are sugar bombs. If you need caffeine: black coffee or sugar-free energy drinks only.",avoid:true},
+      {name:"SKIP: Chips / Doritos",pick:"",macros:"Zero protein, 300+ empty calories",why:"Doesn't support any of your goals. Skip entirely.",avoid:true}
+    ]
+  },
+  {
+    cat:"🏠 HOME SNACKS (Add to Grocery List)",
+    note:"Keep these stocked so you always have something to grab instead of junk.",
+    items:[
+      {name:"Quest Protein Bars",pick:"Chocolate Chip Cookie Dough, Cookies & Cream",macros:"~190 cal / 21g protein / 4g sugar",why:"Tastes like a candy bar, performs like a protein shake. Keep a box in the pantry.",avoid:false},
+      {name:"Rice Cakes + Peanut Butter",pick:"Quaker plain or lightly salted rice cakes",macros:"~180 cal / 7g protein",why:"Low calorie, satisfying, pairs perfectly with PB. Two rice cakes + 1 tbsp PB = solid snack.",avoid:false},
+      {name:"Apple + Peanut Butter",pick:"Any apple, Jif or Skippy PB",macros:"~220 cal / 7g protein",why:"Already on your meal plan. Keep apples on the counter as a visual reminder.",avoid:false},
+      {name:"Beef Jerky (home supply)",pick:"Buy in bulk at Sam's Club if available",macros:"~80 cal / 14g protein per oz",why:"Keep a bag in your car glove box AND at home. Protein on demand.",avoid:false},
+      {name:"Cottage Cheese + Cinnamon",pick:"Already on your grocery list",macros:"~220 cal / 25g protein",why:"One of the highest protein-per-dollar foods you can buy. Fast to eat, no cooking.",avoid:false},
+      {name:"Greek Yogurt (small container)",pick:"Chobani or Fage individual cups",macros:"~90–150 cal / 12–17g protein",why:"Single serve for when you don't want to scoop from the big tub.",avoid:false}
+    ]
+  },
+  {
+    cat:"🥤 BEVERAGES",
+    note:"What to drink and what to avoid — this matters more than most people realize.",
+    items:[
+      {name:"Water (obviously #1)",pick:"Add electrolyte packets to make it less boring",macros:"0 cal — drink 80+ oz daily",why:"You said you rarely drink water. Start with 1 glass per meal = 80 oz without thinking about it.",avoid:false},
+      {name:"Gatorade Zero",pick:"Any flavor — the ZERO line only",macros:"~10 cal / electrolytes / no sugar",why:"Electrolytes without the 35g of sugar in regular Gatorade. Use during and after runs.",avoid:false},
+      {name:"Body Armor Lyte",pick:"Strawberry banana, peach mango are best flavors",macros:"~20 cal / coconut water electrolytes",why:"Better electrolyte profile than Gatorade. Great post-workout drink.",avoid:false},
+      {name:"Sparkling Water (La Croix, Bubly)",pick:"Any flavor — zero sugar, zero calories",macros:"0 cal",why:"Best soda substitute. Scratches the carbonation itch without any negatives. Buy a case at Sam's.",avoid:false},
+      {name:"Black Coffee",pick:"McDonald's coffee, 7-Eleven coffee, home brew",macros:"~5 cal — no sugar, no creamer",why:"Perfectly fine pre-workout. A small coffee 30 min before training can improve performance.",avoid:false},
+      {name:"Premier Protein Shake (RTD)",pick:"Chocolate, vanilla — in the cold section",macros:"~160 cal / 30g protein",why:"Grab-and-go 30g protein. Use on crazy busy days when you miss a meal.",avoid:false},
+      {name:"SKIP: Regular Soda",pick:"",macros:"~150 cal / 40g sugar / 0 protein",why:"Empty calories, crashes your energy, makes hitting your macros harder. Replace with sparkling water.",avoid:true},
+      {name:"SKIP: Sweetened Iced Tea / Lemonade",pick:"",macros:"~180 cal / 45g sugar",why:"Liquid sugar. Just as bad as soda. Unsweetened tea is fine.",avoid:true},
+      {name:"SKIP: Frappuccinos / Sugary Coffee",pick:"",macros:"400–600 cal of mostly sugar",why:"A Starbucks Frappuccino has more calories than your pre-workout meal. Avoid completely.",avoid:true}
+    ]
+  }
+];
+
+const EATOUT_DATA = [
+  {cat:"🍗 Chain — High Protein", places:[
+    {name:"Chipotle",order:"Double chicken burrito bowl, white rice, black beans, cheese, salsa — no sour cream",macros:"~750 cal / 58g protein",tip:"Ask for extra chicken. They usually do it free if the line isn't slammed."},
+    {name:"Chick-fil-A",order:"Grilled chicken sandwich + fruit cup. Or grilled nuggets 12-pack.",macros:"~490 cal / 40g protein",tip:"Grilled nuggets 12-pack is the best macro value on the menu."},
+    {name:"Subway",order:"Footlong rotisserie chicken on whole wheat, extra chicken, light mayo or mustard",macros:"~650 cal / 52g protein",tip:"Rotisserie chicken is the best protein option. Double meat worth the upcharge."},
+    {name:"Wingstop",order:"12 wings — lemon pepper dry rub or classic. No fries.",macros:"~680 cal / 58g protein",tip:"Wings are solid macro food — mostly protein and fat. Skip the ranch."},
+    {name:"PDQ (multiple Tampa locations)",order:"Grilled chicken tenders, honey mustard on the side",macros:"~400 cal / 42g protein",tip:"Fresher than most fast food. Better quality chicken than most chains."}
+  ]},
+  {cat:"🍔 Burgers", places:[
+    {name:"Five Guys",order:"Regular burger, lettuce wrap or no bun, cheese, mustard only",macros:"~540 cal / 38g protein",tip:"Fresh never frozen beef. Lettuce wrap keeps carbs low."},
+    {name:"Whataburger",order:"Grilled chicken sandwich, no mayo, add mustard",macros:"~450 cal / 38g protein",tip:"Breakfast taquitos are a solid morning option too."}
+  ]},
+  {cat:"📍 Tampa Local (near 33604)", places:[
+    {name:"Hunger Street Tacos (Seminole Heights)",order:"2–3 chicken or beef tacos, skip the crema",macros:"~480 cal / 30g protein",tip:"5 min from your zip. Chicken tacos are the leanest choice."},
+    {name:"PDQ (Hillsborough Ave area)",order:"Grilled tenders, no fries",macros:"~400 cal / 42g protein",tip:"Multiple locations near you. Consistent quality."},
+    {name:"Datz (South Tampa)",order:"Grilled chicken dishes, sauces on the side",macros:"Varies",tip:"Great portions. Use as a reward meal when you hit a fitness milestone."}
+  ]}
+];
+
+const SUPPS_DATA = [
+  {name:"Whey Protein",time:"Within 30 min after every workout",dose:"1.5 scoops (45g protein)",why:"Your #1 supplement. You need 200g protein daily — this bridges the gap. Non-negotiable.",priority:"CRITICAL"},
+  {name:"Creatine Monohydrate",time:"Any time daily — be consistent",dose:"5g (1 teaspoon)",why:"Proven to increase deadlift and sprint strength 10–15%. Directly helps AFT deadlift and SDC scores.",priority:"CRITICAL"},
+  {name:"Electrolytes",time:"Mid-morning or during/after runs",dose:"1 packet in 16 oz water",why:"You rarely drink water. These make hydration easy AND prevent muscle cramps and shin splint flare-ups.",priority:"HIGH"},
+  {name:"Multivitamin",time:"With breakfast",dose:"1 tablet",why:"Your diet is consistent but not perfectly varied. This fills vitamin and mineral gaps.",priority:"HIGH"},
+  {name:"Vitamin D3 (2000 IU)",time:"With breakfast",dose:"1 softgel",why:"You work 2 PM–12 AM. Likely not getting much sunlight. Low D3 causes fatigue, low mood, and slow recovery.",priority:"HIGH"},
+  {name:"Fish Oil Omega-3",time:"With any meal",dose:"2 softgels (1000mg EPA/DHA)",why:"Reduces joint inflammation. CRITICAL for your ankle history and shin splints. Also improves cardiovascular health.",priority:"IMPORTANT"},
+  {name:"Casein Protein (optional)",time:"Right before bed",dose:"1 scoop in milk",why:"Slow-digesting protein feeds muscles 6–8 hours while you sleep. Best for your 12 AM work nights. Not essential if budget is tight.",priority:"OPTIONAL"}
+];
+
+const PARKS_DATA = [
+  {
+    name:"🏰 Disney World", tip:"Expect 12,000–18,000 steps. This IS your cardio. Don't stress the gym.",
+    food:[
+      {spot:"Satu'li Canteen (Animal Kingdom)",order:"Grilled protein bowl — beef or chicken option",why:"Best macro-friendly quick service in all of Disney."},
+      {spot:"Flame Tree Barbecue (Animal Kingdom)",order:"Smoked chicken or ribs — skip fries, get beans",why:"High protein, filling, and actually good food."},
+      {spot:"Cosmic Ray's (Magic Kingdom)",order:"Rotisserie chicken sandwich",why:"One of the better protein options in Magic Kingdom."}
+    ],
+    tips:["Pack protein bars, apples, and peanut butter packets in your bag","Drink water constantly — Florida heat dehydrates you 3x faster than normal","Have ONE fun Disney food — not ten. This is a reward day not a free-for-all","Electrolyte packets in your bag are essential in this heat"]
+  },
+  {
+    name:"🌍 Universal Epic Universe", tip:"Brand new park. Expect massive crowds. Steps will be enormous.",
+    food:[
+      {spot:"Any sit-down restaurant",order:"Grilled protein — chicken, beef, or turkey. Sauce on the side.",why:"Sauces are where hidden calories live."},
+      {spot:"Quick service stands",order:"Hot dogs or chicken items — skip loaded fries",why:"Not perfect but manageable for a park day."}
+    ],
+    tips:["Same bag-snack strategy as Disney — bring your own protein","Try to hit 100g protein minimum even on park days","Your step count will be 15,000+ — that burns serious calories","Enjoy the experience. You earned this by showing up to train."]
+  }
+];
+
+// ══════════════════════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ══════════════════════════════════════════════════════════════
+
+let currentDayIdx = 0;
+let currentMealMode = 'workday';
+let currentStdTab = 'army';
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showDay(idx, btn) {
+  currentDayIdx = idx;
+  document.querySelectorAll('#day-btns .btn').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderDay();
+}
+
+function showMeals(mode, btn) {
+  currentMealMode = mode;
+  document.querySelectorAll('.toggle-btn').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  renderMeals();
+}
+
+function showStd(tab, btn) {
+  currentStdTab = tab;
+  document.querySelectorAll('#tab-standards .toggle-btn').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('std-army').className = tab === 'army' ? 'active' : '';
+  document.getElementById('std-hcso').className = tab === 'hcso' ? 'active' : '';
+}
+
+function toggleEx(el) {
+  el.classList.toggle('open');
+}
+
+function toggleStd(el) {
+  el.classList.toggle('open');
+}
+
+function renderDay() {
+  const d = DAYS[currentDayIdx];
+  const typeColor = d.type === 'OFF DAY' ? '#4ade80' : '#FFD700';
+  const typeBg = d.type === 'OFF DAY' ? 'rgba(74,222,128,.12)' : 'rgba(255,215,0,.12)';
+
+  let html = `<div class="card">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div>
+        <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:26px;color:#FFD700;letter-spacing:2px;">${d.day.toUpperCase()}</div>
+        <div style="font-weight:700;font-size:15px;color:#eee;">${d.label}</div>
+        <div style="font-size:11px;color:#666;margin-top:2px;">🕐 ${d.time}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;">
+        <span class="pill" style="background:${typeBg};color:${typeColor};">${d.type}</span>
+        <span class="pill" style="background:rgba(167,139,250,.1);color:#a78bfa;">AFT: ${d.aftFocus}</span>
+      </div>
+    </div>`;
+
+  if (d.ankleNote) html += `<div class="warn">${d.ankleNote}</div>`;
+
+  if (d.c25k) html += `<div class="c25k-badge">
+    <div style="font-size:13px;color:#60a5fa;font-weight:600;">🏃 C25K — ${d.c25k.pattern}</div>
+    <div style="font-size:11px;color:#888;">Week ${d.c25k.week} · Session ${d.c25k.session} of 3</div>
+  </div>`;
+
+  html += `<div style="margin-top:18px;">
+    <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:14px;color:#555;letter-spacing:1px;margin-bottom:8px;">⚡ WARM-UP</div>`;
+  d.warmup.forEach((w,i) => {
+    html += `<div class="list-item">${i+1}. ${w}</div>`;
+  });
+  html += `</div>`;
+
+  html += `<div style="margin-top:18px;">
+    <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:14px;color:#555;letter-spacing:1px;margin-bottom:8px;">🏋️ EXERCISES</div>`;
+  d.exercises.forEach((ex,i) => {
+    html += `<div class="ex-row" onclick="this.classList.toggle('open')">
+      <div class="ex-header">
+        <div class="ex-name">${ex.name}</div>
+        <div class="ex-sets">${ex.sets} × ${ex.reps}</div>
+      </div>
+      <div class="ex-note">💡 ${ex.note}</div>
+    </div>`;
+  });
+  html += `<div style="font-size:10px;color:#444;margin-top:4px;">Tap any exercise for coaching cues</div>`;
+  html += `</div>`;
+
+  html += `<div style="margin-top:18px;">
+    <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:14px;color:#555;letter-spacing:1px;margin-bottom:8px;">🧊 COOL-DOWN — Read Every Step</div>`;
+  d.cooldown.forEach((c,i) => {
+    html += `<div class="cool-item"><span class="cool-num">${i+1}.</span> ${c}</div>`;
+  });
+  html += `</div></div>`;
+
+  document.getElementById('day-display').innerHTML = html;
+}
+
+function renderC25K() {
+  let html = '';
+  C25K_DATA.forEach(w => {
+    html += `<div class="c25k-row">
+      <div class="c25k-wk">WK ${w.week}</div>
+      <div>
+        <div style="font-weight:600;font-size:13px;color:#eee;">${w.pattern}</div>
+        <div style="font-size:11px;color:#555;">${w.note}</div>
+      </div>
+      <div style="margin-left:auto;font-size:11px;color:#888;flex-shrink:0;">${w.run}</div>
+    </div>`;
+  });
+  document.getElementById('c25k-table').innerHTML = html;
+}
+
+function renderStandards() {
+  // Army
+  let html = `<div class="card" style="margin-bottom:14px;">
+    <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:16px;color:#FFD700;">U.S. Army Fitness Test (AFT)</div>
+    <div style="font-size:11px;color:#888;margin-top:4px;">Updated June 1, 2025 — Replaced the ACFT</div>
+    <div style="font-size:12px;color:#aaa;margin-top:8px;line-height:1.6;">You are in the 27–31 age band as a male. General standard = 300pts total. Minimum 60pts per event. Your goal: hit 300+ by December. Tap each event for your beginner strategy.</div>
+  </div>`;
+  AFT_EVENTS.forEach((ev,i) => {
+    html += `<div class="std-card" onclick="this.classList.toggle('open')">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <div style="font-weight:700;font-size:14px;color:#eee;">${ev.name}</div>
+        <span class="pill" style="background:${ev.color}20;color:${ev.color};">Pass: ${ev.pass}</span>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:8px;font-size:11px;flex-wrap:wrap;">
+        <span style="color:#555;">60pts: <span style="color:#4ade80;">${ev.pass}</span></span>
+        <span style="color:#555;">Good: <span style="color:#FFD700;">${ev.good}</span></span>
+        <span style="color:#555;">Great: <span style="color:#a78bfa;">${ev.great}</span></span>
+      </div>
+      <div class="std-detail">
+        <div style="font-size:12px;color:#888;line-height:1.7;">
+          <div style="margin-bottom:6px;">📋 <strong style="color:#eee;">What it is:</strong> ${ev.how}</div>
+          <div>🎯 <strong style="color:#FFD700;">Beginner approach:</strong> ${ev.beginner}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  html += `<div class="warn">⚠️ The AFT replaced the ACFT on June 1, 2025. You will take the AFT. General standard: 300 total, 60 per event minimum. Tap each event for your beginner strategy.</div>`;
+  document.getElementById('std-army').innerHTML = html;
+
+  // HCSO
+  let hhtml = `<div class="card" style="margin-bottom:14px;">
+    <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:16px;color:#FFD700;">HCSO Physical Abilities Assessment (PAA)</div>
+    <div style="font-size:12px;color:#aaa;margin-top:8px;line-height:1.6;">Hillsborough County Sheriff's Office PAA simulates real law enforcement scenarios. Pass/fail obstacle course — no specific time cutoff published. Cardiovascular fitness and explosive leg power are the biggest factors. Tap each event to see how your program trains it.</div>
+  </div>`;
+  HCSO_EVENTS.forEach(ev => {
+    hhtml += `<div class="std-card" onclick="this.classList.toggle('open')">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-weight:700;font-size:14px;color:#eee;">${ev.name}</div>
+        <span class="pill" style="background:${ev.color}15;color:${ev.color};">PAA</span>
+      </div>
+      <div style="font-size:12px;color:#888;margin-top:6px;line-height:1.6;">${ev.desc}</div>
+      <div class="std-detail">
+        <div style="font-size:12px;color:#FFD700;line-height:1.7;">🏋️ How this program trains it: ${ev.train}</div>
+      </div>
+    </div>`;
+  });
+  hhtml += `<div class="info-box">
+    <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:14px;color:#60a5fa;margin-bottom:6px;">💡 HCSO REALITY CHECK</div>
+    <div style="font-size:12px;color:#aaa;line-height:1.7;">Losing weight makes wall climbs significantly easier — every 10 lbs lost makes that 4-foot wall easier to clear. Your C25K running, box jumps, farmer's carries, and stair climber sessions are all directly building PAA capacity.</div>
+  </div>`;
+  document.getElementById('std-hcso').innerHTML = hhtml;
+}
+
+function renderMeals() {
+  const m = MEALS[currentMealMode];
+  const totals = m.items.reduce((a,i) => ({cal:a.cal+i.cal,prot:a.prot+i.prot,carb:a.carb+i.carb,fat:a.fat+i.fat}),{cal:0,prot:0,carb:0,fat:0});
+
+  const bars = [
+    {l:'Calories',v:totals.cal,t:2600,u:'kcal',c:'#FFD700'},
+    {l:'Protein',v:totals.prot,t:200,u:'g',c:'#4ade80'},
+    {l:'Carbs',v:totals.carb,t:234,u:'g',c:'#60a5fa'},
+    {l:'Fat',v:totals.fat,t:81,u:'g',c:'#f97316'}
+  ];
+
+  let bhtml = `<div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:13px;color:#555;letter-spacing:1px;margin-bottom:10px;">DAILY MACRO TRACKER</div>`;
+  bars.forEach(b => {
+    bhtml += `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;">
+        <span style="color:#888;">${b.l}</span>
+        <span style="color:${b.c};">${b.v} / ${b.t} ${b.u}</span>
+      </div>
+      <div class="mbar"><div class="mfill" style="width:${Math.min(100,(b.v/b.t)*100)}%;background:${b.c};"></div></div>
+    </div>`;
+  });
+  document.getElementById('macro-bars').innerHTML = bhtml;
+  document.getElementById('meal-label').textContent = m.label;
+
+  let mhtml = '';
+  m.items.forEach(item => {
+    mhtml += `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+        <div>
+          <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:13px;color:#FFD700;">${item.time}</div>
+          <div style="font-weight:700;font-size:15px;color:#eee;">${item.name}</div>
+        </div>
+        <div style="font-size:11px;color:#888;text-align:right;">
+          <div>${item.cal} cal</div>
+          <div style="color:#4ade80;font-weight:700;">${item.prot}g protein</div>
+        </div>
+      </div>`;
+    item.foods.forEach(f => {
+      mhtml += `<div class="list-item">• ${f}</div>`;
+    });
+    mhtml += `<div class="prep-box">
+      <div class="prep-label">📋 HOW TO MAKE IT (STEP BY STEP):</div>
+      <div class="prep-text">${item.prep}</div>
+    </div></div>`;
+  });
+  document.getElementById('meals-display').innerHTML = mhtml;
+}
+
+function renderGrocery() {
+  let html = '';
+  GROCERY_DATA.forEach(store => {
+    html += `<div class="card" style="margin-bottom:14px;">
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">
+        <div style="font-size:24px;">${store.emoji}</div>
+        <div style="flex:1;">
+          <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:18px;color:${store.color};letter-spacing:1px;">${store.store.toUpperCase()}</div>
+          <div style="font-size:11px;color:#555;">${store.note}</div>
+        </div>
+        <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:16px;color:#FFD700;flex-shrink:0;">${store.budget}</div>
+      </div>`;
+    store.items.forEach(item => {
+      html += `<div class="grocery-row">
+        <div><div class="grocery-name">${item.item}</div><div class="grocery-use">${item.use}</div></div>
+        <div class="grocery-qty">${item.qty}</div>
+        <div class="grocery-est">${item.est}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('grocery-display').innerHTML = html;
+}
+
+function renderSnacks() {
+  let html = '';
+  SNACKS_DATA.forEach(cat => {
+    html += `<div class="snack-cat">${cat.cat}</div>
+    <div style="font-size:11px;color:#555;margin-bottom:10px;">${cat.note}</div>`;
+    cat.items.forEach(item => {
+      const borderColor = item.avoid ? 'rgba(255,80,80,.2)' : 'rgba(255,215,0,.12)';
+      const titleColor = item.avoid ? '#ff6666' : '#eee';
+      html += `<div class="card" style="margin-bottom:8px;border-color:${borderColor};">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+          <div style="font-weight:700;font-size:14px;color:${titleColor};">${item.avoid ? '🚫 ' : '✅ '}${item.name}</div>
+          ${item.macros ? `<div style="font-size:10px;color:#666;text-align:right;flex-shrink:0;">${item.macros}</div>` : ''}
+        </div>
+        ${item.pick && !item.avoid ? `<div class="order-box"><div class="order-label">WHERE TO FIND IT:</div><div style="font-size:12px;color:#bbb;">${item.pick}</div></div>` : ''}
+        <div style="font-size:12px;color:${item.avoid ? '#ff9955' : '#aaa'};margin-top:${item.pick ? '6px' : '0'};line-height:1.6;">${item.why}</div>
+      </div>`;
+    });
+  });
+  document.getElementById('snacks-display').innerHTML = html;
+}
+
+function renderEatOut() {
+  let html = '';
+  EATOUT_DATA.forEach(cat => {
+    html += `<div style="margin-bottom:22px;">
+      <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:16px;color:#FFD700;margin-bottom:10px;">${cat.cat}</div>`;
+    cat.places.forEach(p => {
+      html += `<div class="card" style="margin-bottom:8px;">
+        <div style="font-weight:700;font-size:15px;color:#eee;margin-bottom:6px;">${p.name}</div>
+        <div class="order-box">
+          <div class="order-label">ORDER THIS:</div>
+          <div style="font-size:12px;color:#bbb;">${p.order}</div>
+        </div>
+        <div style="font-size:11px;color:#888;margin-top:6px;margin-bottom:4px;">📊 ${p.macros}</div>
+        <div style="font-size:12px;color:#4ade80;">💡 ${p.tip}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('eatout-display').innerHTML = html;
+}
+
+function renderSupps() {
+  const colors = {CRITICAL:'#FFD700',HIGH:'#4ade80',IMPORTANT:'#60a5fa',OPTIONAL:'#888'};
+  const bgs = {CRITICAL:'rgba(255,215,0,.15)',HIGH:'rgba(74,222,128,.12)',IMPORTANT:'rgba(96,165,250,.12)',OPTIONAL:'rgba(255,255,255,.06)'};
+  let html = '';
+  SUPPS_DATA.forEach(s => {
+    html += `<div class="card" style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <div style="font-weight:700;font-size:15px;color:#eee;">${s.name}</div>
+        <span class="pill" style="background:${bgs[s.priority]};color:${colors[s.priority]};">${s.priority}</span>
+      </div>
+      <div style="font-size:11px;color:#666;margin-top:4px;margin-bottom:8px;">🕐 ${s.time} · ${s.dose}</div>
+      <div style="font-size:12px;color:#aaa;line-height:1.6;">${s.why}</div>
+    </div>`;
+  });
+  document.getElementById('supps-display').innerHTML = html;
+}
+
+function renderParks() {
+  let html = '';
+  PARKS_DATA.forEach(p => {
+    html += `<div style="margin-bottom:24px;">
+      <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:20px;color:#FFD700;margin-bottom:4px;">${p.name}</div>
+      <div style="font-size:12px;color:#888;margin-bottom:12px;">🦶 ${p.tip}</div>`;
+    p.food.forEach(f => {
+      html += `<div class="card" style="margin-bottom:8px;">
+        <div style="font-weight:700;font-size:14px;color:#eee;margin-bottom:6px;">${f.spot}</div>
+        <div class="order-box">
+          <div class="order-label">ORDER:</div>
+          <div style="font-size:12px;color:#bbb;">${f.order}</div>
+        </div>
+        <div style="font-size:12px;color:#4ade80;margin-top:6px;">💡 ${f.why}</div>
+      </div>`;
+    });
+    html += `<div class="card">
+      <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:13px;color:#555;margin-bottom:8px;">GENERAL TIPS</div>`;
+    p.tips.forEach(t => {
+      html += `<div class="list-item">✓ ${t}</div>`;
+    });
+    html += `</div></div>`;
+  });
+  html += `<div class="success-box">
+    <div style="font-family:'Barlow Condensed',Impact,sans-serif;font-size:15px;color:#4ade80;margin-bottom:6px;">🎉 PARK DAY MINDSET</div>
+    <div style="font-size:12px;color:#aaa;line-height:1.8;">15,000–20,000 steps = more cardio than most gym sessions. Have ONE fun park food. Hit 100g+ protein. Drink water non-stop. Florida heat is real. You earned this — enjoy every second.</div>
+  </div>`;
+  document.getElementById('parks-display').innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  renderDay();
+  renderC25K();
+  renderStandards();
+  renderMeals();
+  renderGrocery();
+  renderSnacks();
+  renderEatOut();
+  renderSupps();
+  renderParks();
+
+  // Show install banner on iOS Safari
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isInStandaloneMode = window.navigator.standalone;
+  if (isIOS && !isInStandaloneMode) {
+    document.getElementById('install-banner').classList.add('show');
+  }
+});
+</script>
+
+</body>
+</html>
